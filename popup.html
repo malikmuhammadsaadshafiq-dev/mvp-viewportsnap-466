@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ViewportSnap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="logo-container">
+      <svg class="app-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+        <line x1="8" y1="21" x2="16" y2="21"></line>
+        <line x1="12" y1="17" x2="12" y2="21"></line>
+      </svg>
+      <h1 class="app-title">ViewportSnap</h1>
+    </div>
+    <button id="settingsBtn" class="icon-btn" title="Settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="12" cy="12" r="3"></circle>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+      </svg>
+    </button>
+  </header>
+
+  <main class="container">
+    <section class="quick-presets">
+      <h2 class="section-title">Quick Presets</h2>
+      <div class="presets-grid">
+        <button id="btn-iphone" class="preset-btn" data-width="393" data-height="852">
+          <span class="preset-icon">📱</span>
+          <span class="preset-label">iPhone 14 Pro</span>
+          <span class="preset-dim">393×852</span>
+        </button>
+        <button id="btn-android" class="preset-btn" data-width="360" data-height="780">
+          <span class="preset-icon">🤖</span>
+          <span class="preset-label">Galaxy S23</span>
+          <span class="preset-dim">360×780</span>
+        </button>
+        <button id="btn-tablet" class="preset-btn" data-width="1024" data-height="1366">
+          <span class="preset-icon">📟</span>
+          <span class="preset-label">iPad Pro</span>
+          <span class="preset-dim">1024×1366</span>
+        </button>
+        <button id="btn-desktop" class="preset-btn" data-width="1280" data-height="832">
+          <span class="preset-icon">💻</span>
+          <span class="preset-label">MacBook Air</span>
+          <span class="preset-dim">1280×832</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="custom-section">
+      <h2 class="section-title">Custom Dimensions</h2>
+      <form id="customForm" class="custom-form">
+        <div class="input-group">
+          <input type="number" id="widthInput" placeholder="Width" min="320" max="7680" required>
+          <span class="input-sep">×</span>
+          <input type="number" id="heightInput" placeholder="Height" min="240" max="4320" required>
+        </div>
+        <button type="submit" id="addCustomBtn" class="btn-primary">
+          <span class="btn-text">Snap to Size</span>
+          <span class="btn-icon">→</span>
+        </button>
+      </form>
+    </section>
+
+    <section class="saved-section">
+      <div class="section-header">
+        <h2 class="section-title">Saved Presets</h2>
+        <button id="clearAllBtn" class="text-btn">Clear All</button>
+      </div>
+      <div id="presetsList" class="presets-list"></div>
+      <div id="emptyState" class="empty-state hidden">
+        <div class="empty-icon">📐</div>
+        <p class="empty-text">No custom presets yet</p>
+        <p class="empty-subtext">Add your first breakpoint above</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden">
+    <span id="toastMessage">Saved!</span>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

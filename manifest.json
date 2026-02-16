@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "ViewportSnap",
+  "version": "1.0.0",
+  "description": "Instantly resize browser windows to exact mobile, tablet, or custom dimensions for responsive testing",
+  "permissions": ["storage", "windows", "activeTab"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}
